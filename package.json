@@ -1,0 +1,93 @@
+{
+  "name": "mcp-rig",
+  "version": "0.1.0",
+  "description": "Test, audit and protect MCP servers. In-memory tests, Vitest matchers, safety checks, bad-input probing and breaking-change detection for CI.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "testing",
+    "vitest",
+    "jest",
+    "security",
+    "tool-poisoning",
+    "prompt-injection",
+    "contract-testing",
+    "ci",
+    "cli",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Aman Kumar Keshri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aman5062/mcp-rig.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aman5062/mcp-rig/issues"
+  },
+  "homepage": "https://github.com/aman5062/mcp-rig#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./matchers": {
+      "import": {
+        "types": "./dist/matchers.d.ts",
+        "default": "./dist/matchers.js"
+      },
+      "require": {
+        "types": "./dist/matchers.d.cts",
+        "default": "./dist/matchers.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/matchers.*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "bin": {
+    "mcp-rig": "dist/cli.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "vitest": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  }
+}

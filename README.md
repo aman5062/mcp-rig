@@ -3,6 +3,8 @@
 [![CI](https://github.com/aman5062/mcp-rig/actions/workflows/ci.yml/badge.svg)](https://github.com/aman5062/mcp-rig/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+[Documentation](https://aman5062.github.io/mcp-rig/) · [Online checker](https://aman5062.github.io/mcp-rig/checker/) · [Rules](https://aman5062.github.io/mcp-rig/rules/)
+
 **Test, audit and protect MCP servers.** Write fast in-memory tests, catch unsafe tool descriptions, and stop breaking changes before they ship.
 
 - **Works with versions 1 and 2** of the MCP TypeScript SDK, and with any server you can start or reach over HTTP
